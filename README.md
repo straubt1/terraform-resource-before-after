@@ -77,7 +77,7 @@ Terraform will perform the following actions:
       + id             = (known after apply)
       + insecure_value = (known after apply)
       + key_id         = (known after apply)
-      + name           = "/demo/trigger"
+      + name           = "/terraform_data/trigger"
       + region         = "us-east-1"
       + tags_all       = (known after apply)
       + tier           = (known after apply)
@@ -120,7 +120,7 @@ terraform_data.before (local-exec): Executing: ["/bin/sh" "-c" "echo \"$(date): 
 terraform_data.before (local-exec): Tue Feb 24 09:54:40 CST 2026: before
 terraform_data.before: Creation complete after 0s [id=4e74f454-b32a-67fb-1c24-26ccb80f3bc6]
 aws_ssm_parameter.this: Creating...
-aws_ssm_parameter.this: Creation complete after 0s [id=/demo/trigger]
+aws_ssm_parameter.this: Creation complete after 0s [id=/terraform_data/trigger]
 terraform_data.after: Creating...
 terraform_data.after: Provisioning with 'local-exec'...
 terraform_data.after (local-exec): Executing: ["/bin/sh" "-c" "echo \"$(date): after\""]
@@ -134,12 +134,12 @@ Outputs:
 file_content = "initial"
 ```
 
-**Update*
+**Update**
 
 ```sh
 $ terraform apply -var trigger=update
 terraform_data.before: Refreshing state... [id=4e74f454-b32a-67fb-1c24-26ccb80f3bc6]
-aws_ssm_parameter.this: Refreshing state... [id=/demo/trigger]
+aws_ssm_parameter.this: Refreshing state... [id=/terraform_data/trigger]
 terraform_data.after: Refreshing state... [id=9c6d30a9-99c4-b5bf-8bad-7f8d04939e99]
 
 Terraform used the selected providers to generate the following execution plan. Resource actions are indicated
@@ -151,8 +151,8 @@ Terraform will perform the following actions:
 
   # aws_ssm_parameter.this will be updated in-place
   ~ resource "aws_ssm_parameter" "this" {
-        id              = "/demo/trigger"
-        name            = "/demo/trigger"
+        id              = "/terraform_data/trigger"
+        name            = "/terraform_data/trigger"
         tags            = {}
       ~ value           = (sensitive value)
       ~ version         = 1 -> (known after apply)
@@ -195,8 +195,8 @@ terraform_data.before: Provisioning with 'local-exec'...
 terraform_data.before (local-exec): Executing: ["/bin/sh" "-c" "echo \"$(date): before\""]
 terraform_data.before (local-exec): Tue Feb 24 09:56:07 CST 2026: before
 terraform_data.before: Creation complete after 0s [id=c4ba7d30-5f1d-ac65-ab92-58628393ef81]
-aws_ssm_parameter.this: Modifying... [id=/demo/trigger]
-aws_ssm_parameter.this: Modifications complete after 0s [id=/demo/trigger]
+aws_ssm_parameter.this: Modifying... [id=/terraform_data/trigger]
+aws_ssm_parameter.this: Modifications complete after 0s [id=/terraform_data/trigger]
 terraform_data.after: Creating...
 terraform_data.after: Provisioning with 'local-exec'...
 terraform_data.after (local-exec): Executing: ["/bin/sh" "-c" "echo \"$(date): after\""]
@@ -209,15 +209,15 @@ Outputs:
 
 file_content = "update"
 ```
+
 ### Example Output (Terraform Action)
 
 **Create**
 
 ```sh
 $ terraform apply
-
-Terraform used the selected providers to generate the following execution plan. Resource actions are indicated
-with the following symbols:
+Terraform used the selected providers to generate the following execution plan. Resource actions are
+indicated with the following symbols:
   + create
 
 Terraform will perform the following actions:
@@ -230,7 +230,7 @@ Terraform will perform the following actions:
       + id             = (known after apply)
       + insecure_value = (known after apply)
       + key_id         = (known after apply)
-      + name           = "/demo/before_after"
+      + name           = "/terraform_action/before_after"
       + region         = "us-east-1"
       + tags_all       = (known after apply)
       + tier           = (known after apply)
@@ -264,6 +264,9 @@ Terraform will perform the following actions:
 
 Plan: 1 to add, 0 to change, 0 to destroy. Actions: 2 to invoke.
 
+Changes to Outputs:
+  + file_content = "initial"
+
 Do you want to perform these actions?
   Terraform will perform the actions described above.
   Only 'yes' will be accepted to approve.
@@ -273,39 +276,43 @@ Do you want to perform these actions?
 Action started: action.local_command.before (triggered by aws_ssm_parameter.this)
 Action action.local_command.before (triggered by aws_ssm_parameter.this): 
 
-Tue Feb 24 09:51:22 CST 2026: before
+Tue Feb 24 09:59:44 CST 2026: before
 
 
 Action complete: action.local_command.before (triggered by aws_ssm_parameter.this)
 aws_ssm_parameter.this: Creating...
-aws_ssm_parameter.this: Creation complete after 0s [id=/demo/before_after]
+aws_ssm_parameter.this: Creation complete after 1s [id=/terraform_action/before_after]
 Action started: action.local_command.after (triggered by aws_ssm_parameter.this)
 Action action.local_command.after (triggered by aws_ssm_parameter.this): 
 
-Tue Feb 24 09:51:22 CST 2026: after
+Tue Feb 24 09:59:44 CST 2026: after
 
 
 Action complete: action.local_command.after (triggered by aws_ssm_parameter.this)
 
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed. Actions: 2 invoked.
+
+Outputs:
+
+file_content = "initial"
 ```
 
 **Update**
 
 ```sh
 $ terraform apply -var trigger=update
-aws_ssm_parameter.this: Refreshing state... [id=/demo/before_after]
+aws_ssm_parameter.this: Refreshing state... [id=/terraform_action/before_after]
 
-Terraform used the selected providers to generate the following execution plan. Resource actions are indicated
-with the following symbols:
+Terraform used the selected providers to generate the following execution plan. Resource actions are
+indicated with the following symbols:
   ~ update in-place
 
 Terraform will perform the following actions:
 
   # aws_ssm_parameter.this will be updated in-place
   ~ resource "aws_ssm_parameter" "this" {
-        id              = "/demo/before_after"
-        name            = "/demo/before_after"
+        id              = "/terraform_action/before_after"
+        name            = "/terraform_action/before_after"
         tags            = {}
       ~ value           = (sensitive value)
       ~ version         = 1 -> (known after apply)
@@ -336,6 +343,9 @@ Terraform will perform the following actions:
 
 Plan: 0 to add, 1 to change, 0 to destroy. Actions: 2 to invoke.
 
+Changes to Outputs:
+  ~ file_content = "initial" -> "update"
+
 Do you want to perform these actions?
   Terraform will perform the actions described above.
   Only 'yes' will be accepted to approve.
@@ -345,19 +355,23 @@ Do you want to perform these actions?
 Action started: action.local_command.before (triggered by aws_ssm_parameter.this)
 Action action.local_command.before (triggered by aws_ssm_parameter.this): 
 
-Tue Feb 24 09:52:13 CST 2026: before
+Tue Feb 24 10:00:01 CST 2026: before
 
 
 Action complete: action.local_command.before (triggered by aws_ssm_parameter.this)
-aws_ssm_parameter.this: Modifying... [id=/demo/before_after]
-aws_ssm_parameter.this: Modifications complete after 0s [id=/demo/before_after]
+aws_ssm_parameter.this: Modifying... [id=/terraform_action/before_after]
+aws_ssm_parameter.this: Modifications complete after 0s [id=/terraform_action/before_after]
 Action started: action.local_command.after (triggered by aws_ssm_parameter.this)
 Action action.local_command.after (triggered by aws_ssm_parameter.this): 
 
-Tue Feb 24 09:52:14 CST 2026: after
+Tue Feb 24 10:00:01 CST 2026: after
 
 
 Action complete: action.local_command.after (triggered by aws_ssm_parameter.this)
 
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed. Actions: 2 invoked.
+
+Outputs:
+
+file_content = "update"
 ```
