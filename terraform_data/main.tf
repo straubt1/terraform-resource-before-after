@@ -27,6 +27,6 @@ resource "terraform_data" "after" {
   }
 }
 
-output "file_content" {
+output "resource_value" {
   value = nonsensitive(aws_ssm_parameter.this.value)
 }

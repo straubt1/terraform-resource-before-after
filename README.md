@@ -106,7 +106,7 @@ Terraform will perform the following actions:
 Plan: 3 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
-  + file_content = "initial"
+  + resource_value = "initial"
 
 Do you want to perform these actions?
   Terraform will perform the actions described above.
@@ -131,7 +131,7 @@ Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
 Outputs:
 
-file_content = "initial"
+resource_value = "initial"
 ```
 
 **Update**
@@ -178,7 +178,7 @@ Terraform will perform the following actions:
 Plan: 2 to add, 1 to change, 2 to destroy.
 
 Changes to Outputs:
-  ~ file_content = "initial" -> "update"
+  ~ resource_value = "initial" -> "update"
 
 Do you want to perform these actions?
   Terraform will perform the actions described above.
@@ -207,7 +207,7 @@ Apply complete! Resources: 2 added, 1 changed, 2 destroyed.
 
 Outputs:
 
-file_content = "update"
+resource_value = "update"
 ```
 
 ### Example Output (Terraform Action)
@@ -265,7 +265,7 @@ Terraform will perform the following actions:
 Plan: 1 to add, 0 to change, 0 to destroy. Actions: 2 to invoke.
 
 Changes to Outputs:
-  + file_content = "initial"
+  + resource_value = "initial"
 
 Do you want to perform these actions?
   Terraform will perform the actions described above.
@@ -294,7 +294,7 @@ Apply complete! Resources: 1 added, 0 changed, 0 destroyed. Actions: 2 invoked.
 
 Outputs:
 
-file_content = "initial"
+resource_value = "initial"
 ```
 
 **Update**
@@ -344,7 +344,7 @@ Terraform will perform the following actions:
 Plan: 0 to add, 1 to change, 0 to destroy. Actions: 2 to invoke.
 
 Changes to Outputs:
-  ~ file_content = "initial" -> "update"
+  ~ resource_value = "initial" -> "update"
 
 Do you want to perform these actions?
   Terraform will perform the actions described above.
@@ -373,5 +373,5 @@ Apply complete! Resources: 0 added, 1 changed, 0 destroyed. Actions: 2 invoked.
 
 Outputs:
 
-file_content = "update"
+resource_value = "update"
 ```
